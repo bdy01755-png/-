@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1B5E20" />
+<title>시니어 두 곳 - 시니어 파크골프 · 실버마당</title>
+<style>
+  :root {
+    --green-dark: #1B5E20;
+    --green: #2E7D32;
+    --green-light: #4CAF50;
+    --green-soft: #E8F5E9;
+    --green-pale: #F1F8E9;
+    --leaf-dark: #00695C;
+    --leaf: #00897B;
+    --leaf-light: #4DB6AC;
+    --leaf-soft: #E0F2F1;
+    --ink: #1a2b1e;
+    --ink-soft: #4a5a4e;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  html {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(76,175,80,0.18), transparent 60%),
+      radial-gradient(1000px 600px at 100% 0%, rgba(0,137,123,0.14), transparent 55%),
+      linear-gradient(180deg, #F7FBF6 0%, #EEF7EF 55%, #E6F3EC 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(14px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  .wrap {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    padding: 20px 8px 6px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: #FFFFFF;
+    border: 1px solid rgba(46,125,50,0.22);
+    border-radius: 999px;
+    padding: 7px 16px;
+    box-shadow: 0 2px 10px rgba(27,94,32,0.08);
+  }
+  h1 {
+    margin: 16px 0 8px;
+    font-size: 1.9rem;
+    line-height: 1.3;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #12361A;
+  }
+  .sub {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 22px;
+  }
+  .card {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 26px;
+    padding: 26px 22px 24px;
+    background: #FFFFFF;
+    border: 2px solid transparent;
+    box-shadow: 0 10px 26px rgba(20,60,30,0.10), 0 2px 6px rgba(20,60,30,0.05);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .card:active {
+    transform: scale(0.985);
+    box-shadow: 0 5px 14px rgba(20,60,30,0.12);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 10px;
+  }
+  .card.parkgolf { border-color: rgba(46,125,50,0.18); }
+  .card.parkgolf::before { background: linear-gradient(180deg, var(--green-light), var(--green-dark)); }
+  .card.parkgolf .icon-wrap { background: var(--green-soft); color: var(--green-dark); }
+  .card.parkgolf .go { background: var(--green-dark); }
+
+  .card.silvermadang { border-color: rgba(0,137,123,0.18); }
+  .card.silvermadang::before { background: linear-gradient(180deg, var(--leaf-light), var(--leaf-dark)); }
+  .card.silvermadang .icon-wrap { background: var(--leaf-soft); color: var(--leaf-dark); }
+  .card.silvermadang .go { background: var(--leaf-dark); }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .icon-wrap {
+    flex: 0 0 auto;
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+  .titles { min-width: 0; }
+  .title {
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .card.parkgolf .title { color: var(--green-dark); }
+  .card.silvermadang .title { color: var(--leaf-dark); }
+  .tagline {
+    margin-top: 6px;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .chip {
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #F4F7F4;
+    color: #3b4b3f;
+    border: 1px solid #E3EAE4;
+  }
+  .card.parkgolf .chip { background: var(--green-pale); border-color: #DBEBD3; color: #2a5a2f; }
+  .card.silvermadang .chip { background: #EFF8F7; border-color: #D6EBE7; color: #1f5b54; }
+  .go {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 18px;
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  }
+  .go .arrow { font-size: 1.35rem; }
+  footer {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #6b7b70;
+  }
+  @media (max-width: 360px) {
+    h1 { font-size: 1.6rem; }
+    .icon-wrap { width: 62px; height: 62px; font-size: 2rem; border-radius: 18px; }
+    .title { font-size: 1.4rem; }
+    .go { font-size: 1.12rem; padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">시니어 전용 · 휴대폰에 딱 맞춘 화면</span>
+      <h1>오늘도 즐겁게,<br />두 곳 모두 여기서</h1>
+      <p class="sub">아래 큰 버튼을 눌러 바로 들어가세요.</p>
+    </header>
+
+    <main>
+      <a class="card parkgolf" href="./parkgolf/" aria-label="시니어 파크골프 열기">
+        <div class="top-row">
+          <div class="icon-wrap" aria-hidden="true">⛳</div>
+          <div class="titles">
+            <div class="title">시니어 파크골프</div>
+            <div class="tagline">전국 지역별 파크골프장 현황과 장비 정보</div>
+          </div>
+        </div>
+        <div class="features">
+          <span class="chip">지역별 구장 정보</span>
+          <span class="chip">장비·용품 안내</span>
+          <span class="chip">글씨 크기 조절</span>
+        </div>
+        <div class="go">들어가기 <span class="arrow" aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="card silvermadang" href="./silvermadang/" aria-label="실버마당 열기">
+        <div class="top-row">
+          <div class="icon-wrap" aria-hidden="true">🌿</div>
+          <div class="titles">
+            <div class="title">실버마당</div>
+            <div class="tagline">한곳에 모은 시니어 정보 — 요양·장례·수목장·복지</div>
+          </div>
+        </div>
+        <div class="features">
+          <span class="chip">전국 177개 참고 기관</span>
+          <span class="chip">권역별 정리</span>
+          <span class="chip">동호회·영상</span>
+        </div>
+        <div class="go">들어가기 <span class="arrow" aria-hidden="true">→</span></div>
+      </a>
+    </main>
+
+    <footer>
+      두 사이트 모두 무료로 열람하실 수 있습니다.<br />
+      휴대폰 홈 화면에 추가하시면 더 편하게 여실 수 있습니다.
+    </footer>
+  </div>
+</body>
+</html>
