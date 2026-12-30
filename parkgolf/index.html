@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- [v5.2] 동호회 등록·수정 겸용 업그레이드: 동호회 카드 ✏️ 수정, 예시 동호회 7곳 수정(parkgolf_club_overrides_v52), 활동 화면 헤더 ✏️ 정보 수정, 회원 수 입력 -->
-  <title>시니어 파크골프 - 전국 지역별 현황·장비광고 (v5.2)</title>
+  <!-- [v5.3] 실버마당 '공식 파트너' 배너 3곳 고정: ① 장비업체 탭 최상단 고정 카드 ② 지역·구장 현황 스폰서 슬롯 → 공식 파트너 카드 ③ 홈 출처 바로 위 1줄 링크 -->
+  <title>시니어 파크골프 - 전국 지역별 현황·장비광고 (v5.3)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -306,6 +306,206 @@
     }
     .club-card:active {
       transform: scale(0.98);
+    }
+
+    /* ==================================================================
+       [v5.3] 공식 파트너 · 실버마당 배너
+       ① 장비업체 탭 최상단 고정 카드 ② 지역·구장 현황 스폰서 슬롯 ③ 홈 1줄 링크
+       ================================================================== */
+    .partner-card {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      padding: 1.15rem 1.15rem 1.05rem;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, #065f46 0%, #047857 58%, #059669 100%);
+      border: 2px solid #FACC15;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 12px 26px rgba(6, 95, 70, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .partner-card:active {
+      transform: scale(0.985);
+      box-shadow: 0 5px 14px rgba(6, 95, 70, 0.24);
+    }
+    .partner-card::before {
+      content: "";
+      position: absolute;
+      top: -78px;
+      right: -54px;
+      width: 220px;
+      height: 220px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.24) 0%, rgba(250, 204, 21, 0) 70%);
+      pointer-events: none;
+    }
+    .partner-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .partner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #FACC15;
+      color: #14532d;
+      font-weight: 900;
+      font-size: 0.78rem;
+      line-height: 1.2;
+      padding: 0.32rem 0.7rem;
+      border-radius: 9999px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .partner-note {
+      font-weight: 700;
+      font-size: 0.68rem;
+      line-height: 1.3;
+      color: #d1fae5;
+    }
+    .partner-title {
+      position: relative;
+      z-index: 1;
+      display: block;
+      margin-top: 0.6rem;
+      font-weight: 900;
+      font-size: 1.6rem;
+      line-height: 1.2;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .partner-sub {
+      position: relative;
+      z-index: 1;
+      display: block;
+      margin-top: 0.4rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #d1fae5;
+    }
+    .partner-cta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.9rem;
+      background: #ffffff;
+      color: #065f46;
+      font-weight: 900;
+      font-size: 1.04rem;
+      line-height: 1.25;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    /* 지역·구장 현황 화면 — 공식 파트너 슬롯 (기존 스폰서 배너 자리) */
+    .info-partner-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: 1rem;
+      background: #ECFDF5;
+      border: 2px solid rgba(6, 95, 70, 0.35);
+      color: #064E3B;
+      text-decoration: none;
+      transition: transform 0.12s ease;
+    }
+    .info-partner-card:active {
+      transform: scale(0.985);
+    }
+    .info-partner-text {
+      display: block;
+      min-width: 0;
+    }
+    .info-partner-badge {
+      display: inline-block;
+      background: #047857;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.66rem;
+      line-height: 1.2;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+    }
+    .info-partner-title {
+      display: block;
+      margin-top: 0.3rem;
+      font-weight: 900;
+      font-size: 1.06rem;
+      line-height: 1.25;
+      color: #064E3B;
+    }
+    .info-partner-sub {
+      display: block;
+      margin-top: 0.15rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: #065F46;
+    }
+    .info-partner-go {
+      flex-shrink: 0;
+      background: #047857;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.84rem;
+      line-height: 1.2;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.75rem;
+      white-space: nowrap;
+    }
+    .info-partner-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.45rem;
+    }
+    .info-partner-adlink {
+      background: transparent;
+      border: 0;
+      padding: 0.2rem 0.1rem;
+      color: #065F46;
+      font-weight: 700;
+      font-size: 0.74rem;
+      line-height: 1.3;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    /* 홈 화면 맨 아래 — 출처 바로 위 은은한 1줄 파트너 링크 */
+    .home-partner-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      width: fit-content;
+      max-width: 100%;
+      margin: 1.05rem auto 0;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9999px;
+      background: #ECFDF5;
+      border: 1px solid rgba(6, 95, 70, 0.3);
+      color: #065F46;
+      font-weight: 800;
+      font-size: 0.82rem;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: transform 0.12s ease;
+    }
+    .home-partner-link:active {
+      transform: scale(0.97);
     }
   </style>
 
@@ -831,6 +1031,9 @@
           </button>
         </div>
 
+        <!-- [v5.3] ③ 공식 파트너 1줄 링크 (출처 바로 위 · 은은한 칩 형태, 3대 메뉴 카드는 그대로) -->
+        <a id="home-partner-link" href="https://bdy01755-png.github.io/-/silvermadang/" target="_blank" rel="noopener noreferrer" class="home-partner-link tap-btn" aria-label="공식 파트너 실버마당 바로가기 (새 창으로 열림)">공식 파트너 · 🌿 실버마당 바로가기 →</a>
+
         <p id="home-footnote" class="home-footnote">대한파크골프협회 2026 상반기 기준 · 564개 구장</p>
       </section>
 
@@ -1322,11 +1525,20 @@
           <!-- 선택 지역 요약 카드 -->
           <div id="selected-region-card" class="mt-3 rounded-2xl p-4 bg-park-pale border-2 border-park-main/30"></div>
 
-          <!-- 스폰서 배너 1슬롯 (비침해) -->
-          <button type="button" onclick="switchTab('ads')" class="tap-btn mt-3 w-full flex items-center justify-between gap-2 bg-amber-50 border border-amber-300 rounded-2xl px-3.5 py-2.5 text-left">
-            <span class="text-[0.78rem] font-bold text-amber-900 leading-snug"><span class="bg-amber-500 text-white text-[0.62rem] font-black px-1.5 py-0.5 rounded mr-1">광고</span>장비·시공 업체 광고 구좌 <b>모집 중</b> <span class="text-[0.68rem] font-bold text-amber-700">(예시)</span></span>
-            <span class="text-amber-700 font-black text-base shrink-0">›</span>
-          </button>
+          <!-- [v5.3] ② 스폰서 배너 1슬롯 → 공식 파트너 · 실버마당 카드 (누르면 실버마당 새 탭으로 이동) -->
+          <div id="info-partner-slot" class="mt-3">
+            <a id="info-partner-card" href="https://bdy01755-png.github.io/-/silvermadang/" target="_blank" rel="noopener noreferrer" class="info-partner-card tap-btn" aria-label="공식 파트너 실버마당 바로가기 (새 창으로 열림)">
+              <span class="info-partner-text">
+                <span class="info-partner-badge">공식 파트너</span>
+                <span class="info-partner-title">🌿 실버마당</span>
+                <span class="info-partner-sub">요양·장례·수목장·복지 정보 177곳 한곳에</span>
+              </span>
+              <span class="info-partner-go">바로가기 →</span>
+            </a>
+            <div class="info-partner-foot">
+              <button type="button" id="info-partner-adlink" onclick="openAdModal()" class="info-partner-adlink">광고·입점 문의</button>
+            </div>
+          </div>
 
           <!-- 17개 시·도 원터치 선택 칩 -->
           <div class="mt-4">
@@ -1472,6 +1684,17 @@
           </div>
           <p class="text-[0.84rem] font-bold text-amber-100 mt-1">업체·용품을 검색하거나, 지역·카테고리로 업체를 찾아보세요</p>
         </div>
+
+        <!-- [v5.3] ① 공식 파트너 · 실버마당 고정 카드 (지역·검색 필터 바깥의 탭 최상단 고정 영역) -->
+        <a id="ads-partner-card" href="https://bdy01755-png.github.io/-/silvermadang/" target="_blank" rel="noopener noreferrer" class="partner-card tap-btn" aria-label="공식 파트너 실버마당 바로가기 (새 창으로 열림)">
+          <span class="partner-top">
+            <span class="partner-badge">공식 파트너 · 추천</span>
+            <span class="partner-note">파크골프와 함께하는 시니어 생활정보</span>
+          </span>
+          <span class="partner-title">🌿 실버마당</span>
+          <span class="partner-sub">시니어 종합 생애설계 · 요양·장례·수목장·복지 정보 177곳 한곳에</span>
+          <span class="partner-cta">실버마당 바로가기 →</span>
+        </a>
 
         <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-3xl p-5 shadow-md">
           <div class="flex items-center justify-between gap-2">
