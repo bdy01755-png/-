@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#1B5E20" />
-<title>시니어 두 곳 - 시니어 파크골프 · 실버마당</title>
+<title>시니어 세 곳 - 시니어 파크골프 · 실버마당 · 종합 사주풀이</title>
 <style>
   :root {
     --green-dark: #1B5E20;
@@ -18,6 +18,12 @@
     --leaf-soft: #E0F2F1;
     --ink: #1a2b1e;
     --ink-soft: #4a5a4e;
+    --navy-dark: #1B2A4A;
+    --navy: #28406E;
+    --navy-light: #3E5A8F;
+    --gold: #B8934A;
+    --gold-soft: #F5ECD7;
+    --gold-pale: #FBF6EA;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -111,6 +117,11 @@
   .card.silvermadang .icon-wrap { background: var(--leaf-soft); color: var(--leaf-dark); }
   .card.silvermadang .go { background: var(--leaf-dark); }
 
+  .card.saju { border-color: rgba(27,42,74,0.18); }
+  .card.saju::before { background: linear-gradient(180deg, var(--navy-light), var(--navy-dark)); }
+  .card.saju .icon-wrap { background: var(--gold-soft); color: var(--navy-dark); }
+  .card.saju .go { background: var(--navy-dark); }
+
   .top-row {
     display: flex;
     align-items: center;
@@ -136,6 +147,7 @@
   }
   .card.parkgolf .title { color: var(--green-dark); }
   .card.silvermadang .title { color: var(--leaf-dark); }
+  .card.saju .title { color: var(--navy-dark); }
   .tagline {
     margin-top: 6px;
     font-size: 1.02rem;
@@ -159,6 +171,7 @@
   }
   .card.parkgolf .chip { background: var(--green-pale); border-color: #DBEBD3; color: #2a5a2f; }
   .card.silvermadang .chip { background: #EFF8F7; border-color: #D6EBE7; color: #1f5b54; }
+  .card.saju .chip { background: var(--gold-pale); border-color: #E8D9B4; color: #6b5220; }
   .go {
     margin-top: 20px;
     display: flex;
@@ -197,7 +210,7 @@
   <div class="wrap">
     <header>
       <span class="badge">시니어 전용 · 휴대폰에 딱 맞춘 화면</span>
-      <h1>오늘도 즐겁게,<br />두 곳 모두 여기서</h1>
+      <h1>오늘도 즐겁게,<br />세 곳 모두 여기서</h1>
       <p class="sub">아래 큰 버튼을 눌러 바로 들어가세요.</p>
     </header>
 
@@ -233,10 +246,26 @@
         </div>
         <div class="go">들어가기 <span class="arrow" aria-hidden="true">→</span></div>
       </a>
+
+      <a class="card saju" href="./saju/" aria-label="종합 사주풀이 열기">
+        <div class="top-row">
+          <div class="icon-wrap" aria-hidden="true">🔮</div>
+          <div class="titles">
+            <div class="title">종합 사주풀이</div>
+            <div class="tagline">만세력 · 오행 · 2027 신년운세 · 오늘의 운세</div>
+          </div>
+        </div>
+        <div class="features">
+          <span class="chip">만세력·오행 풀이</span>
+          <span class="chip">2027 신년운세</span>
+          <span class="chip">오늘의 운세</span>
+        </div>
+        <div class="go">들어가기 <span class="arrow" aria-hidden="true">→</span></div>
+      </a>
     </main>
 
     <footer>
-      두 사이트 모두 무료로 열람하실 수 있습니다.<br />
+      세 사이트 모두 무료로 열람하실 수 있습니다.<br />
       휴대폰 홈 화면에 추가하시면 더 편하게 여실 수 있습니다.
     </footer>
   </div>
