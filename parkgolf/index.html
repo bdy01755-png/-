@@ -21,8 +21,9 @@
   <meta name="twitter:description" content="전국 17개 시·도 파크골프장 검색, 동호회 등록·수정, 장비업체, 공식 파트너(실버마당·종합 사주풀이)를 한곳에서 무료로 이용하세요." />
   <meta name="twitter:image" content="https://bdy01755-png.github.io/-/parkgolf/og-image.png" />
   <!-- [v5.4] 공식 파트너 2곳(실버마당 + 종합 사주풀이) 고정: ① 장비업체 탭 최상단 카드 2장 ② 지역·구장 현황 슬롯 카드 2장 ③ 홈 출처 바로 위 1줄 칩 2개 · 모든 파트너 링크는 target 없이 같은 창 이동(rel=noopener, 웹뷰 팝업 차단 방지) -->
-  <!-- [v5.5] 미리보기(WebView) 안내 배너 부드럽게 교체 · 📸 파크골프 사진 갤러리 화면 추가(하단 5탭 + 홈 버튼) · Open Graph 공유 카드 -->
-  <title>시니어 파크골프 - 전국 지역별 현황·장비광고 (v5.5)</title>
+  <!-- [v5.5] 📸 파크골프 사진 갤러리 화면 추가(하단 5탭 + 홈 버튼) · Open Graph 공유 카드 -->
+  <!-- [v5.6] 미리보기 안내 배너 블록 완전 제거(안내 문구 0개) — 문구 없이 바로 화면 전환 -->
+  <title>시니어 파크골프 - 전국 지역별 현황·장비광고 (v5.6)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -607,28 +608,8 @@
     }
 
     /* ==================================================================
-       [v5.5] ① 미리보기 안내 배너 (화면을 덮지 않는 static · 녹색/크림)
-              ② 📸 파크골프 사진 갤러리 (홈 버튼 · 목록 · 올리기 · 크게 보기)
+       [v5.5] 📸 파크골프 사진 갤러리 (홈 버튼 · 목록 · 올리기 · 크게 보기)
        ================================================================== */
-    .noscript-guide {
-      display: block;
-      flex-shrink: 0;
-      position: static;
-      width: 100%;
-      background: linear-gradient(135deg, #E8F5E9 0%, #FFF8E1 100%);
-      color: #1B5E20;
-      border-bottom: 3px solid #FACC15;
-      padding: 0.7rem 1rem;
-      font-size: 0.95rem;
-      font-weight: 800;
-      line-height: 1.55;
-      text-align: center;
-      word-break: keep-all;
-    }
-    .noscript-guide b {
-      color: #0F4C28;
-      font-weight: 900;
-    }
 
     /* 홈 — 사진 갤러리 바로가기 (3대 메뉴 카드 아래 · 공식 파트너 위 · 한 줄 컴팩트 버튼) */
     .home-gallery-btn {
@@ -1410,13 +1391,6 @@
 <body class="bg-stone-200 min-h-screen flex items-center justify-center p-0 sm:p-4 text-slate-900">
   <!-- 모바일 앱 컨테이너 (중앙 배치, 반응형 프레임) -->
   <div id="app-frame" class="w-full sm:w-[430px] h-screen sm:h-[860px] bg-slate-50 sm:rounded-[36px] sm:shadow-2xl sm:border-[8px] sm:border-slate-800 flex flex-col overflow-hidden relative">
-
-    <!-- [v5.5] JavaScript가 차단된 인앱 미리보기(WebView) 안내 — 화면을 덮지 않는 따뜻한 녹색/크림 안내 배너(static) -->
-    <noscript>
-      <div id="noscript-guide" class="noscript-guide" role="status" aria-live="polite">
-        ⛳ 시니어 파크골프 안내 · 편하게 이용하시려면 오른쪽 위 메뉴의 <b>'다른 브라우저로 열기'</b>를 눌러 주세요.
-      </div>
-    </noscript>
 
     <!-- [v5] 상단 고정 헤더 제거: 홈은 히어로, 서브 화면은 각 화면 머리(← 홈으로)가 맡는다 -->
 
