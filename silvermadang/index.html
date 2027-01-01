@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- 실버마당(구 늘푸른라이프) 완성본 v13.3 (2027-01-02 미리보기 문구 개선·카톡 공유 카드): ① JavaScript가 꺼진 미리보기에서 보이던 주황색 고정 경고 배너를 화면을 덮지 않는 부드러운 static 안내 배너(에메랄드·크림 배경 #E6F4F1→#FFF8E1, 진청록 글씨 #0F5C54, role="status")로 교체 ② 카톡·SNS 공유 미리보기 카드용 Open Graph·Twitter 메타 태그 + og-image.png(1200×630, GitHub Pages silvermadang/ 에 함께 배포) 추가. 내용·177개 참고 기관·동호회 기능·디자인은 v13.2와 동일. -->
+<!-- 실버마당(구 늘푸른라이프) 완성본 v13.3 (2027-01-02 미리보기 안내 제거·카톡 공유 카드): ① JavaScript가 꺼진 미리보기에서 보이던 주황색 고정 경고 배너(noscript 안내)를 아예 삭제 → 안내 문구 0개, 화면이 바로 전환됨 ② 카톡·SNS 공유 미리보기 카드용 Open Graph·Twitter 메타 태그 + og-image.png(1200×630, GitHub Pages silvermadang/ 에 함께 배포) 추가. 내용·177개 참고 기관·동호회 기능·디자인은 v13.2와 동일. -->
 <!-- 실버마당(구 늘푸른라이프) 완성본 v13.2 (2026-12-30 동호회 등록·수정 겸용): ① 동호회 카드(예시 모임·내 등록 모임 모두)에 ✏️ 수정 버튼 ② openClubEditModal(clubId) → 기존 값(모임명·분야·지역·활동 일정·소개·링크) 자동 채움, 제목 '동호회 정보 수정'·버튼 '수정 내용 저장' ③ handleClubSubmit 수정 모드(editingClubId) → 새 항목 추가 없이 제자리 업데이트 + example:false·isUser:true·editedFromExample 상태 정리 + normalizeClubLink 링크 검증 유지 + 목록 즉시 갱신·토스트 ④ openClubRegisterModal은 수정 모드 초기화 후 빈 폼. v13.1 오프라인 CSS·안전 가드·177개 기관·6탭·데이터 그대로. -->
-<!-- 실버마당(구 늘푸른라이프) 완성본 v13.1 (2026-12-30 모바일 화면이동 오류 진단·수정): ① head의 차단형 외부 스크립트(Tailwind CDN·lucide CDN) 제거 → 페이지가 즉시 열림 (Tailwind 결과 CSS는 파일 안에 이미 내장, 빠진 유틸 몇 개만 보완) ② .hidden{display:none !important} 등 안전 CSS + 모달 초기 inline display:none + 열고 닫을 때 class·style 이중 처리 ③ localStorage 차단·손상 대비(메모리 폴백) ④ initApp() readyState 분기 + 단계별 try/catch ⑤ switchTab 이중 처리 + window.scrollTo(0,0) + 모바일 메뉴 자동 닫힘 ⑥ <noscript> 안내 배너. 내용·177개 참고 기관·디자인은 v13과 동일. -->
+<!-- 실버마당(구 늘푸른라이프) 완성본 v13.1 (2026-12-30 모바일 화면이동 오류 진단·수정): ① head의 차단형 외부 스크립트(Tailwind CDN·lucide CDN) 제거 → 페이지가 즉시 열림 (Tailwind 결과 CSS는 파일 안에 이미 내장, 빠진 유틸 몇 개만 보완) ② .hidden{display:none !important} 등 안전 CSS + 모달 초기 inline display:none + 열고 닫을 때 class·style 이중 처리 ③ localStorage 차단·손상 대비(메모리 폴백) ④ initApp() readyState 분기 + 단계별 try/catch ⑤ switchTab 이중 처리 + window.scrollTo(0,0) + 모바일 메뉴 자동 닫힘 ⑥ noscript 안내 배너. 내용·177개 참고 기관·디자인은 v13과 동일. -->
 <!-- 실버마당(구 늘푸른라이프) 완성본 v13 (작업일 2026-12-27): 권역별 민간(사설) 전문 장례식장 19곳·민간 요양병원 14곳·민간 요양원 14곳(총 47곳, c-131~c-177)을 조사·검증해 추가(참고 기관 총 177곳). 저장 키를 neulpureun_partners_v11 → neulpureun_partners_v13으로 올림. 다른 저장 키·영상·사진·v8/v9/v12 UI는 그대로. -->
 <html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
+  <!-- [v13.3] 기존 noscript 블록(Google Fonts 대체 링크 포함)은 모두 삭제 — 문서에 noscript 태그 없음 -->
   <!-- [v13.1] lucide 아이콘 CDN은 화면 표시를 막지 않도록 비동기로 불러옵니다. (오프라인·차단 시 아이콘만 생략) -->
   <script>
     (function () {
@@ -466,42 +466,11 @@ button, a, select, input, textarea, label, summary, [onclick], [role="button"], 
   .xl\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
 }
 /* (참고: border-brand-200·text-brand-200 등은 원래 tailwind.config의 brand 색상표에 없어 CDN 때도 생성되지 않던 클래스라 그대로 둡니다.) */
-/* ==================================================================
-   [v13.3] ① 미리보기 안내 배너 (화면을 덮지 않는 static · 에메랄드/크림) — 파크골프 v5.5와 같은 톤
-   ================================================================== */
-.sm-noscript-guide {
-  display: block;
-  flex-shrink: 0;
-  position: static;
-  width: 100%;
-  background: linear-gradient(135deg, #E6F4F1 0%, #FFF8E1 100%);
-  color: #0F5C54;
-  border-bottom: 3px solid #FACC15;
-  padding: 0.7rem 1rem;
-  font-size: 0.95rem;
-  font-weight: 800;
-  line-height: 1.55;
-  text-align: center;
-  word-break: keep-all;
-}
-.sm-noscript-guide b {
-  color: #0B453F;
-  font-weight: 900;
-}
-@media (min-width: 640px) {
-  .sm-noscript-guide { font-size: 1rem; }
-}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
 
-  <!-- [v13.3] JavaScript가 꺼진 미리보기(인앱 뷰어) 안내 — 화면을 덮지 않는 따뜻한 에메랄드/크림 static 배너 · 파크골프 v5.5와 같은 톤 -->
-  <noscript>
-    <div id="sm-noscript-guide" class="sm-noscript-guide" role="status" aria-live="polite">
-      🌿 실버마당 안내 · 편하게 이용하시려면 오른쪽 위 메뉴의 <b>'다른 브라우저로 열기'</b>를 눌러 주세요.
-    </div>
-  </noscript>
-
+  <!-- [v13.3] 미리보기 안내 noscript 배너를 아예 삭제(안내 문구 0개) → 페이지가 열리자마자 바로 화면 전환 -->
   <!-- ================= TOP NOTIFICATION / ACCESSIBILITY BAR ================= -->
   <div class="bg-slate-900 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
